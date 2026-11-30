@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0a12">
+<title>Social Hub</title>
+<style>
+:root{color-scheme:dark;--bg:#0a0a12;--card:#15151f;--bd:#262636;--tx:#f2f2fa;--mu:#8b8ba3;--p:#8b5cf6;--b:#3b82f6;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{background:radial-gradient(900px 500px at 80% -10%,#2a1b5c55,transparent),var(--bg);color:var(--tx);font:15px system-ui,"Segoe UI",Tahoma,sans-serif;overflow-x:hidden}
+#app{display:flex;min-height:100%}
+nav{display:flex;position:fixed;bottom:0;inset-inline:0;background:#101018ee;backdrop-filter:blur(14px);border-top:1px solid var(--bd);z-index:5;padding-bottom:env(safe-area-inset-bottom,0px)}
+nav button{flex:1;background:none;border:0;color:var(--mu);padding:10px 4px;font:inherit;font-size:12px;display:flex;flex-direction:column;gap:2px;align-items:center;cursor:pointer}
+nav button b{font-size:20px;font-weight:400}
+nav button.on{color:var(--p)}
+main{flex:1;padding:18px 16px 96px;max-width:1000px;margin:auto;width:100%}
+h1{font-size:24px}h2{font-size:17px;margin:20px 0 10px}
+.mu{color:var(--mu);font-size:13px}
+.hero{background:linear-gradient(135deg,#6d3df0,#2563eb);border-radius:20px;padding:20px;margin-bottom:14px;animation:in .5s}
+.hero .t{font-size:30px;font-weight:700;margin-top:6px;direction:ltr;text-align:start}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:14px 6px 10px;text-align:center;cursor:pointer;position:relative;transition:transform .15s,border-color .15s;animation:in .4s}
+.card:active{transform:scale(.95)}.card:hover{border-color:var(--p)}
+.ic{width:46px;height:46px;border-radius:14px;margin:0 auto 6px;display:grid;place-items:center;font-weight:700;font-size:20px;color:#fff;background-size:cover;background-position:center}
+.card small{display:block;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 4px}
+.star{position:absolute;top:4px;inset-inline-end:6px;font-size:15px;color:#555;background:none;border:0;cursor:pointer}
+.star.on{color:#fbbf24}
+input,select{width:100%;background:#0d0d16;border:1px solid var(--bd);color:var(--tx);border-radius:12px;padding:12px;font:inherit;margin-bottom:8px}
+.btn{background:linear-gradient(135deg,var(--p),var(--b));border:0;color:#fff;border-radius:12px;padding:10px 16px;font:inherit;cursor:pointer}
+.btn.g{background:var(--card);border:1px solid var(--bd)}.btn.r{background:#7f1d1d}
+.row{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:10px;margin-bottom:8px}
+.row .ic{margin:0;width:38px;height:38px;font-size:16px;flex:none}
+.row>div{flex:1;min-width:0}
+.row small{display:block}
+.sm{padding:6px 10px;font-size:13px}
+.modal{position:fixed;inset:0;background:#000a;display:grid;place-items:end center;z-index:20}
+.modal>div{background:var(--card);width:100%;max-width:460px;border-radius:22px 22px 0 0;padding:18px;max-height:92%;overflow:auto}
+.lock{position:fixed;inset:0;background:var(--bg);z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
+.keys{display:grid;grid-template-columns:repeat(3,70px);gap:12px;direction:ltr}
+.keys button{height:60px;border-radius:50%;background:var(--card);border:1px solid var(--bd);color:var(--tx);font-size:22px}
+.dots{font-size:28px;letter-spacing:8px;height:34px}
+.warn{background:#1d1b3a;border:1px solid #3b3680;border-radius:14px;padding:12px;font-size:13px;color:#c9c6ff;margin-top:14px;line-height:1.7}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+@media(min-width:800px){
+ nav{inset:0 auto 0 0;inset-inline-start:0;inset-inline-end:auto;width:200px;flex-direction:column;border-top:0;border-inline-end:1px solid var(--bd);justify-content:flex-start;padding-top:20px;gap:6px}
+ nav button{flex:none;flex-direction:row;gap:10px;font-size:15px;padding:12px 18px}
+ main{margin-inline-start:220px;padding-bottom:30px}
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+const PL=[["instagram","Instagram","#E1306C","https://www.instagram.com/"],["facebook","Facebook","#1877F2","https://www.facebook.com/"],["tiktok","TikTok","#111","https://www.tiktok.com/"],["snapchat","Snapchat","#d4b800","https://www.snapchat.com/"],["x","X","#222","https://x.com/"],["youtube","YouTube","#FF0000","https://www.youtube.com/"],["whatsapp","WhatsApp","#25D366","https://web.whatsapp.com/"],["telegram","Telegram","#26A5E4","https://web.telegram.org/"],["messenger","Messenger","#A334FA","https://www.messenger.com/"],["linkedin","LinkedIn","#0A66C2","https://www.linkedin.com/"],["reddit","Reddit","#FF4500","https://www.reddit.com/"],["discord","Discord","#5865F2","https://discord.com/app"]];
+const T={ar:{home:"الرئيسية",pl:"المنصات",ac:"الحسابات",st:"الإعدادات",hi:"أهلاً",search:"ابحث عن منصة…",fav:"المفضلة",all:"كل المنصات",add:"إضافة",edit:"تعديل",del:"حذف",save:"حفظ",cancel:"إلغاء",name:"اسم الحساب",url:"رابط الحساب",img:"رابط صورة (اختياري)",def:"افتراضي",plat:"المنصة",none:"لا توجد حسابات بعد",cust:"منصة جديدة",pin:"قفل PIN",setpin:"تعيين PIN (4 أرقام)",rmpin:"إزالة PIN",lang:"English",uname:"اسمك",enter:"أدخل PIN",bad:"PIN خاطئ",wrong:"رابط غير صالح",warn:"تُفتح المنصات في المتصفح الخارجي عبر روابطها الرسمية. لا يخزّن الموقع كلمات المرور ولا الكوكيز. قد تطلب بعض المنصات تسجيل الدخول مجدداً أو تقيّد المتصفح، وفي هذه الحالات قد تحتاج التطبيق الرسمي.",reset:"مسح كل البيانات",exp:"تصدير نسخة احتياطية",show:"إظهار",hide:"إخفاء"},en:{home:"Home",pl:"Platforms",ac:"Accounts",st:"Settings",hi:"Hello",search:"Search platforms…",fav:"Favorites",all:"All platforms",add:"Add",edit:"Edit",del:"Delete",save:"Save",cancel:"Cancel",name:"Account name",url:"Account link",img:"Image URL (optional)",def:"Default",plat:"Platform",none:"No accounts yet",cust:"New platform",pin:"PIN lock",setpin:"Set PIN (4 digits)",rmpin:"Remove PIN",lang:"العربية",uname:"Your name",enter:"Enter PIN",bad:"Wrong PIN",wrong:"Invalid link",warn:"Platforms open in your external browser via their official links. No passwords or cookies are stored. Some platforms may ask you to sign in again or restrict browsers; you may then need the official app.",reset:"Erase all data",exp:"Export backup",show:"Show",hide:"Hide"}};
+const KEY="socialhub.v1";
+let S={lang:"ar",name:"",pin:"",hidden:[],order:[],favs:[],custom:[],accounts:[]};
+try{S={...S,...JSON.parse(localStorage.getItem(KEY)||"{}")}}catch(e){}
+let view="home",q="",locked=!!S.pin,buf="",modal=null,msg="";
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const t=k=>T[S.lang][k];
+const e=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const all=()=>{const L=[...PL.map(p=>({id:p[0],name:p[1],color:p[2],url:p[3]})),...S.custom];const o=S.order;return L.sort((a,b)=>(o.indexOf(a.id)<0?999:o.indexOf(a.id))-(o.indexOf(b.id)<0?999:o.indexOf(b.id)))};
+const plat=id=>all().find(p=>p.id===id);
+const hash=async s=>[...new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode("sh:"+s)))].map(b=>b.toString(16).padStart(2,"0")).join("");
+const icon=(p,img)=>`<div class="ic" style="background-color:${p.color};${img?`background-image:url('${e(img)}')`:""}">${img?"":e(p.name[0])}</div>`;
+const safe=u=>{try{const x=new URL(u);return /^https?:$/.test(x.protocol)?x.href:null}catch(_){return null}};
+function open_(p){const a=S.accounts.filter(x=>x.pid===p.id);const d=a.find(x=>x.def)||a[0];window.open(d?d.url:p.url,"_blank","noopener")}
+function card(p){const a=S.accounts.find(x=>x.pid===p.id&&x.def)||S.accounts.find(x=>x.pid===p.id);return `<div class="card" data-open="${e(p.id)}">${icon(p,a&&a.img)}<small>${e(p.name)}</small><button class="star ${S.favs.includes(p.id)?"on":""}" data-fav="${e(p.id)}">★</button></div>`}
+function tick(){const d=new Date(),l=S.lang==="ar"?"ar":"en";const el=document.getElementById("clk");if(el){el.textContent=d.toLocaleTimeString(l,{hour:"2-digit",minute:"2-digit"});document.getElementById("dt").textContent=d.toLocaleDateString(l,{weekday:"long",day:"numeric",month:"long",year:"numeric"})}}
+function vHome(){const vis=all().filter(p=>!S.hidden.includes(p.id)&&p.name.toLowerCase().includes(q.toLowerCase()));const f=vis.filter(p=>S.favs.includes(p.id));
+return `<div class="hero"><div>${t("hi")}${S.name?" "+e(S.name):""} 👋</div><div class="t" id="clk"></div><div id="dt" style="opacity:.85;font-size:13px"></div></div>
+<input id="q" placeholder="${t("search")}" value="${e(q)}">
+${f.length&&!q?`<h2>★ ${t("fav")}</h2><div class="grid">${f.map(card).join("")}</div>`:""}
+<h2>${t("all")}</h2><div class="grid">${vis.map(card).join("")}</div>`}
+function vPl(){const L=all();return `<h1>${t("pl")}</h1><div style="margin:12px 0"><button class="btn" data-m="plat">+ ${t("cust")}</button></div>`+L.map((p,i)=>`<div class="row">${icon(p)}<div>${e(p.name)}</div><button class="btn g sm" data-mv="${i},-1">↑</button><button class="btn g sm" data-mv="${i},1">↓</button><button class="btn g sm" data-tg="${e(p.id)}">${S.hidden.includes(p.id)?t("show"):t("hide")}</button>${p.custom?`<button class="btn r sm" data-dp="${e(p.id)}">✕</button>`:""}</div>`).join("")}
+function vAc(){return `<h1>${t("ac")}</h1><div style="margin:12px 0"><button class="btn" data-m="acc">+ ${t("add")}</button></div>`+(S.accounts.length?S.accounts.map(a=>{const p=plat(a.pid)||{name:"?",color:"#555"};return `<div class="row">${icon(p,a.img)}<div><b>${e(a.name)}</b>${a.def?` <span class="mu">· ${t("def")}</span>`:""}<small class="mu">${e(p.name)}</small></div><button class="btn sm" data-oa="${a.id}">↗</button><button class="btn g sm" data-ea="${a.id}">✎</button><button class="btn r sm" data-da="${a.id}">✕</button></div>`}).join(""):`<p class="mu">${t("none")}</p>`)}
+function vSt(){return `<h1>${t("st")}</h1><h2>${t("uname")}</h2><input id="nm" value="${e(S.name)}"><h2>${t("pin")}</h2><button class="btn" data-pin="1">${S.pin?t("rmpin"):t("setpin")}</button><h2>${t("lang")}</h2><button class="btn g" data-lang="1">${t("lang")}</button><h2>&nbsp;</h2><button class="btn g" data-exp="1">${t("exp")}</button> <button class="btn r" data-rst="1">${t("reset")}</button><div class="warn">${t("warn")}</div>`}
+function vModal(){if(!modal)return"";const m=modal;
+if(m.k==="acc"){const a=m.a||{};return `<div class="modal"><div><h2>${t("plat")}</h2><select id="f_p">${all().map(p=>`<option value="${e(p.id)}" ${a.pid===p.id?"selected":""}>${e(p.name)}</option>`).join("")}</select><input id="f_n" placeholder="${t("name")}" value="${e(a.name||"")}"><input id="f_u" dir="ltr" placeholder="${t("url")}" value="${e(a.url||"")}"><input id="f_i" dir="ltr" placeholder="${t("img")}" value="${e(a.img||"")}"><label class="mu"><input type="checkbox" id="f_d" style="width:auto" ${a.def?"checked":""}> ${t("def")}</label><p class="mu" id="er" style="color:#f87171">${msg}</p><div style="display:flex;gap:8px;margin-top:10px"><button class="btn" data-sa="1">${t("save")}</button><button class="btn g" data-x="1">${t("cancel")}</button></div></div></div>`}
+return `<div class="modal"><div><input id="f_n" placeholder="${t("name")}"><input id="f_u" dir="ltr" placeholder="https://…"><p class="mu" style="color:#f87171">${msg}</p><div style="display:flex;gap:8px"><button class="btn" data-sp="1">${t("save")}</button><button class="btn g" data-x="1">${t("cancel")}</button></div></div></div>`}
+function vLock(){return `<div class="lock"><h1>Social Hub</h1><div class="mu">${msg||t("enter")}</div><div class="dots">${"●".repeat(buf.length)}</div><div class="keys">${[1,2,3,4,5,6,7,8,9,"",0,"⌫"].map(k=>k===""?"<span></span>":`<button data-k="${k}">${k}</button>`).join("")}</div></div>`}
+function render(){const d=document.documentElement;d.lang=S.lang;d.dir=S.lang==="ar"?"rtl":"ltr";const tabs=[["home","⌂",t("home")],["pl","▦",t("pl")],["ac","☺",t("ac")],["st","⚙",t("st")]];
+document.getElementById("app").innerHTML=(locked?vLock():"")+`<nav>${tabs.map(x=>`<button class="${view===x[0]?"on":""}" data-v="${x[0]}"><b>${x[1]}</b>${x[2]}</button>`).join("")}</nav><main>${{home:vHome,pl:vPl,ac:vAc,st:vSt}[view]()}</main>`+vModal();tick()}
+const $=id=>document.getElementById(id);
+document.addEventListener("click",async ev=>{const g=a=>ev.target.closest("["+a+"]"),el=n=>g(n)?.getAttribute(n);let x;
+if(x=el("data-fav")){ev.stopPropagation();S.favs=S.favs.includes(x)?S.favs.filter(i=>i!==x):[...S.favs,x];save();return render()}
+if(x=el("data-open")){const p=plat(x);if(p)open_(p);return}
+if(x=el("data-v")){view=x;q="";return render()}
+if(x=el("data-mv")){const[i,d]=x.split(",").map(Number),L=all().map(p=>p.id),j=i+d;if(j>=0&&j<L.length){[L[i],L[j]]=[L[j],L[i]];S.order=L;save();render()}return}
+if(x=el("data-tg")){S.hidden=S.hidden.includes(x)?S.hidden.filter(i=>i!==x):[...S.hidden,x];save();return render()}
+if(x=el("data-dp")){S.custom=S.custom.filter(p=>p.id!==x);S.accounts=S.accounts.filter(a=>a.pid!==x);save();return render()}
+if(x=el("data-m")){modal={k:x};msg="";return render()}
+if(x=el("data-ea")){modal={k:"acc",a:S.accounts.find(a=>a.id===x)};msg="";return render()}
+if(x=el("data-oa")){const a=S.accounts.find(a=>a.id===x);window.open(a.url,"_blank","noopener");return}
+if(x=el("data-da")){S.accounts=S.accounts.filter(a=>a.id!==x);save();return render()}
+if(g("data-x")){modal=null;return render()}
+if(g("data-sa")){const u=safe($("f_u").value.trim()),n=$("f_n").value.trim(),pid=$("f_p").value;if(!u||!n){msg=t("wrong");return render()}
+const id=modal.a?.id||"a"+Date.now();if(modal.a)S.accounts=S.accounts.filter(a=>a.id!==id);const def=$("f_d").checked;if(def)S.accounts.forEach(a=>{if(a.pid===pid)a.def=false});
+S.accounts.push({id,pid,name:n,url:u,img:safe($("f_i").value.trim())||"",def});save();modal=null;return render()}
+if(g("data-sp")){const u=safe($("f_u").value.trim()),n=$("f_n").value.trim();if(!u||!n){msg=t("wrong");return render()}S.custom.push({id:"c"+Date.now(),name:n,color:"#6d3df0",url:u,custom:true});save();modal=null;return render()}
+if(g("data-lang")){S.lang=S.lang==="ar"?"en":"ar";save();return render()}
+if(g("data-pin")){if(S.pin){S.pin="";save();return render()}const v=prompt(t("setpin"));if(v&&/^\d{4}$/.test(v)){S.pin=await hash(v);save();render()}return}
+if(g("data-exp")){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:"application/json"}));a.download="social-hub-backup.json";a.click();return}
+if(g("data-rst")){if(confirm("?")){localStorage.removeItem(KEY);location.reload()}return}
+if(x=el("data-k")){if(x==="⌫")buf=buf.slice(0,-1);else if(buf.length<4)buf+=x;msg="";if(buf.length===4){if(await hash(buf)===S.pin){locked=false}else msg=t("bad");buf=""}return render()}});
+document.addEventListener("input",ev=>{if(ev.target.id==="q"){q=ev.target.value;const p=ev.target.selectionStart;render();const i=$("q");i.focus();i.setSelectionRange(p,p)}if(ev.target.id==="nm"){S.name=ev.target.value;save()}});
+render();setInterval(tick,15000);
+</script>
+</body>
+</html>
